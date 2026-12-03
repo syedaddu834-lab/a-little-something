@@ -187,7 +187,7 @@ h1 {
 .firefly.spot5 { left: 19%; top: 72%; animation-delay: 1.2s; }
 
 .firefly-caught {
-  animation: caught .35s ease forwards;
+  animation: caught .35s ease forwards !important;
   pointer-events: none;
 }
 
@@ -235,23 +235,6 @@ h1 {
   opacity: 1;
 }
 
-#bloomReflection {
-  max-width: 390px;
-  min-height: 55px;
-  padding: 0 12px;
-  margin-top: 8px;
-  color: #bbaab1;
-  font-size: 14px;
-  font-weight: 300;
-  line-height: 1.8;
-  opacity: 0;
-  transition: opacity 1.8s ease;
-}
-
-#bloomReflection.visible {
-  opacity: 1;
-}
-
 /* FLOWER */
 
 .flower-scene {
@@ -272,7 +255,6 @@ h1 {
   background: radial-gradient(ellipse, rgba(181,84,119,.24), transparent 70%);
   filter: blur(22px);
   opacity: 0;
-  transition: opacity 4s ease;
 }
 
 .flower-svg {
@@ -294,23 +276,21 @@ h1 {
   stroke-linecap: round;
   stroke-dasharray: 250;
   stroke-dashoffset: 250;
-  transition: stroke-dashoffset 5s ease, opacity 1s;
 }
 
 .leaf {
   fill: url(#leafGradient);
   transform-box: fill-box;
   transform-origin: center;
-  transition: opacity 3s ease, transform 4s ease;
 }
 
-.leaf-left { transform: scale(0); }
-.leaf-right { transform: scale(0); }
+.leaf-left, .leaf-right {
+  transform: scale(0);
+}
 
 .petal {
   transform-box: fill-box;
   transform-origin: 50% 100%;
-  transition: opacity 2s ease, transform 4s cubic-bezier(.2,.7,.2,1);
 }
 
 .petal-back-left { transform: rotate(-28deg) scaleY(.05); }
@@ -318,53 +298,6 @@ h1 {
 .petal-center { transform: scaleY(.05); }
 .petal-left { transform: rotate(-13deg) scaleY(.05); }
 .petal-right { transform: rotate(13deg) scaleY(.05); }
-
-.flower-scene.stage-stem .stem {
-  opacity: 1;
-  stroke-dashoffset: 0;
-}
-
-.flower-scene.stage-leaves .leaf {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.flower-scene.stage-bloom .petal {
-  opacity: 1;
-}
-
-.flower-scene.stage-bloom .petal-back-left {
-  transform: rotate(-34deg) scaleY(1);
-}
-
-.flower-scene.stage-bloom .petal-back-right {
-  transform: rotate(34deg) scaleY(1);
-}
-
-.flower-scene.stage-bloom .petal-center {
-  transform: scaleY(1);
-}
-
-.flower-scene.stage-bloom .petal-left {
-  transform: rotate(-28deg) scaleY(.95);
-}
-
-.flower-scene.stage-bloom .petal-right {
-  transform: rotate(28deg) scaleY(.95);
-}
-
-.flower-scene.stage-bloom .flower-glow {
-  opacity: 1;
-}
-
-.flower-scene.stage-bloom .flower-svg {
-  animation: sway 6s ease-in-out infinite;
-}
-
-@keyframes sway {
-  0%,100% { transform: rotate(-1deg); }
-  50% { transform: rotate(1.5deg); }
-}
 
 /* POT */
 
@@ -482,33 +415,42 @@ h1 {
 
 #finalScreen {
   max-width: 420px;
+  padding: 10px 5px;
 }
 
 .final-message {
-  font-size: clamp(19px, 4.5vw, 24px);
+  font-size: clamp(14px, 3.8vw, 17px);
   font-weight: 300;
-  line-height: 2;
+  line-height: 1.9;
   color: #e5dadd;
+  padding: 0 5px;
 }
 
 .final-message p {
-  margin: 0 0 19px;
+  margin: 0 0 16px;
 }
 
 .final-message .closing {
   color: #c28b9f;
-  font-size: 17px;
-  margin-top: 28px;
-}
-
-.final-smile {
-  color: #c28b9f;
+  font-size: 15px;
+  margin-top: 24px;
 }
 
 @media (max-height: 700px) {
   .flower-scene { height: 290px; }
   .watering-section { margin-top: 8px; }
   .firefly-stage { height: 230px; }
+}
+
+@media (max-width: 380px) {
+  .final-message {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .final-message p {
+    margin-bottom: 13px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -565,9 +507,7 @@ h1 {
       0 / 5 COLLECTED
     </div>
 
-    <div class="firefly-stage" id="fireflyStage">
-      <button class="firefly spot1" aria-label="Catch the firefly"></button>
-    </div>
+    <div class="firefly-stage" id="fireflyStage"></div>
 
     <div class="firefly-feedback" id="fireflyFeedback">
       There's one. Go get it.
@@ -581,11 +521,6 @@ h1 {
 
   <!-- GARDEN -->
   <section id="garden" class="hidden">
-
-    <div id="bloomMessage">
-      You don't have to force yourself too much.
-      It's a bad phase, not a bad life.
-    </div>
 
     <div class="flower-scene" id="flowerScene">
 
@@ -689,8 +624,13 @@ h1 {
 
     </div>
 
+    <div id="bloomMessage">
+      You don't have to force yourself too much.
+      It's a bad phase, not a bad life.
+    </div>
+
     <div id="bloomReflection">
-      Thank You :) 
+      Thank You :)
     </div>
 
     <!-- WATERING CHARACTER -->
@@ -777,7 +717,7 @@ h1 {
   <section id="finalScreen" class="hidden">
     <div class="final-message fade-in">
 
-      <p>Believe me you'll be fine.</p>
+      <p>Believe me, you'll be fine.</p>
 
       <p>
         You don't have to explain everything,
@@ -790,9 +730,18 @@ h1 {
 
       <p>
         And whenever things feel a little too heavy,
-        you can talk to me :)
+        you can talk to me.
       </p>
-      
+
+      <p>
+        You don't have to force yourself too much.
+        It's a bad phase, not a bad life.
+      </p>
+
+      <p class="closing">
+        You can always come back whenever you need it :)
+      </p>
+
     </div>
   </section>
 
@@ -819,6 +768,11 @@ const fireflyContinue = document.getElementById("fireflyContinue");
 const flowerScene = document.getElementById("flowerScene");
 const bloomMessage = document.getElementById("bloomMessage");
 const bloomReflection = document.getElementById("bloomReflection");
+
+const stem = document.querySelector(".stem");
+const leaves = document.querySelectorAll(".leaf");
+const petals = document.querySelectorAll(".petal");
+const flowerGlow = document.querySelector(".flower-glow");
 
 const wateringSection = document.getElementById("wateringSection");
 const waterBtn = document.getElementById("waterBtn");
@@ -920,7 +874,7 @@ function showFirefly() {
     setTimeout(() => {
       firefly.remove();
       showFirefly();
-    }, 450);
+    }, 400);
   });
 
   fireflyStage.appendChild(firefly);
@@ -928,7 +882,7 @@ function showFirefly() {
 
 function finishFireflyGame() {
   fireflyFeedback.textContent =
-    "Look at you, collecting them.";
+    "Look at you, collecting little moments of happiness.";
 
   fireflyContinue.classList.remove("hidden");
   fireflyContinue.classList.add("fade-in");
@@ -940,6 +894,60 @@ fireflyContinue.addEventListener("click", () => {
   garden.classList.remove("hidden");
   garden.classList.add("fade-in");
 });
+
+// FLOWER GROWTH
+
+function updateFlower(amount) {
+  // Stem grows from 0% to 40% of the watering progress.
+  const stemProgress = Math.min(amount / 40, 1);
+
+  stem.style.opacity = stemProgress > 0 ? 1 : 0;
+  stem.style.strokeDashoffset = 250 * (1 - stemProgress);
+
+  // Leaves grow between 25% and 65%.
+  const leafProgress = Math.max(
+    0,
+    Math.min((amount - 25) / 40, 1)
+  );
+
+  leaves.forEach(leaf => {
+    leaf.style.opacity = leafProgress;
+    leaf.style.transform = `scale(${leafProgress})`;
+  });
+
+  // Petals bloom between 55% and 100%.
+  const petalProgress = Math.max(
+    0,
+    Math.min((amount - 55) / 45, 1)
+  );
+
+  petals.forEach(petal => {
+    petal.style.opacity = petalProgress;
+  });
+
+  const scale = Math.max(.05, petalProgress);
+
+  document.querySelector(".petal-back-left").style.transform =
+    `rotate(-34deg) scaleY(${scale})`;
+
+  document.querySelector(".petal-back-right").style.transform =
+    `rotate(34deg) scaleY(${scale})`;
+
+  document.querySelector(".petal-center").style.transform =
+    `scaleY(${scale})`;
+
+  document.querySelector(".petal-left").style.transform =
+    `rotate(-28deg) scaleY(${scale * .95})`;
+
+  document.querySelector(".petal-right").style.transform =
+    `rotate(28deg) scaleY(${scale * .95})`;
+
+  // Glow builds gradually as the flower blooms.
+  flowerGlow.style.opacity = Math.max(
+    0,
+    Math.min((amount - 65) / 35, 1)
+  );
+}
 
 // WATERING
 
@@ -964,22 +972,14 @@ function updateWatering(timestamp) {
   const delta = Math.min(timestamp - lastFrame, 40);
   lastFrame = timestamp;
 
-  // Approximately 4 seconds of continuous watering.
+  // Four seconds of total continuous watering.
   progress = Math.min(100, progress + delta / 40);
 
   progressBar.style.width = progress + "%";
 
-  if (progress >= 12) {
-    flowerScene.classList.add("stage-stem");
-  }
-
-  if (progress >= 42) {
-    flowerScene.classList.add("stage-leaves");
-  }
-
-  if (progress >= 72) {
-    flowerScene.classList.add("stage-bloom");
-  }
+  // Flower growth is tied directly to the time spent holding.
+  // Releasing the button pauses the flower exactly where it is.
+  updateFlower(progress);
 
   if (progress >= 100) {
     finishWatering();
@@ -1016,11 +1016,11 @@ function finishWatering() {
   progress = 100;
   progressBar.style.width = "100%";
 
-  flowerScene.classList.add(
-    "stage-stem",
-    "stage-leaves",
-    "stage-bloom"
-  );
+  updateFlower(100);
+
+  // A little gentle movement once the flower is fully grown.
+  flowerScene.querySelector(".flower-svg").style.animation =
+    "sway 6s ease-in-out infinite";
 
   wateringSection.classList.remove("active");
 
