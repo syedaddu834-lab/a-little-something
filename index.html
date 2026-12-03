@@ -39,9 +39,7 @@ main {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* NAME SCREEN */
-
-#intro, #messageArea, #garden, #finalScreen {
+#intro, #messageArea, #fireflyGame, #garden, #finalScreen {
   width: 100%;
   max-width: 500px;
 }
@@ -92,14 +90,124 @@ h1 {
   font-size: 13px;
 }
 
-/* MESSAGES */
-
 .message {
   color: #e8e2e0;
   font-size: 19px;
   font-weight: 300;
   line-height: 1.8;
   margin: 15px 0;
+}
+
+/* FIREFLY GAME */
+
+#fireflyGame {
+  max-width: 450px;
+}
+
+.game-title {
+  font-size: clamp(23px, 5vw, 29px);
+  font-weight: 300;
+  color: #e8dfe1;
+  margin-bottom: 12px;
+}
+
+.game-description {
+  color: #aaa0a5;
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 330px;
+  margin: 0 auto;
+}
+
+.firefly-count {
+  margin-top: 25px;
+  color: #c9a9b7;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.firefly-stage {
+  position: relative;
+  width: min(100%, 380px);
+  height: 280px;
+  margin: 15px auto 5px;
+  border: 1px solid rgba(196, 151, 174, .09);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(104, 73, 91, .17), transparent 65%),
+    rgba(255,255,255,.012);
+  overflow: hidden;
+}
+
+.firefly {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fireflyFloat 2.4s ease-in-out infinite;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.firefly::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ffe6a5;
+  box-shadow:
+    0 0 8px 3px rgba(255, 218, 143, .8),
+    0 0 22px 9px rgba(255, 196, 111, .35),
+    0 0 42px 15px rgba(255, 185, 116, .12);
+  transition: transform .2s ease;
+}
+
+.firefly:hover::before {
+  transform: scale(1.35);
+}
+
+.firefly:active::before {
+  transform: scale(1.7);
+}
+
+@keyframes fireflyFloat {
+  0%,100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-13px) rotate(5deg); }
+}
+
+.firefly.spot1 { left: 13%; top: 19%; }
+.firefly.spot2 { left: 65%; top: 13%; animation-delay: .3s; }
+.firefly.spot3 { left: 40%; top: 53%; animation-delay: .6s; }
+.firefly.spot4 { left: 77%; top: 65%; animation-delay: .9s; }
+.firefly.spot5 { left: 19%; top: 72%; animation-delay: 1.2s; }
+
+.firefly-caught {
+  animation: caught .35s ease forwards;
+  pointer-events: none;
+}
+
+@keyframes caught {
+  to {
+    opacity: 0;
+    transform: scale(2.5);
+    filter: blur(8px);
+  }
+}
+
+.firefly-feedback {
+  min-height: 28px;
+  color: #c9a9b7;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+#fireflyContinue {
+  margin-top: 15px;
 }
 
 /* GARDEN SCREEN */
@@ -124,6 +232,23 @@ h1 {
 }
 
 #bloomMessage.visible {
+  opacity: 1;
+}
+
+#bloomReflection {
+  max-width: 390px;
+  min-height: 55px;
+  padding: 0 12px;
+  margin-top: 8px;
+  color: #bbaab1;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.8;
+  opacity: 0;
+  transition: opacity 1.8s ease;
+}
+
+#bloomReflection.visible {
   opacity: 1;
 }
 
@@ -157,8 +282,6 @@ h1 {
   z-index: 2;
   overflow: visible;
 }
-
-/* Flower parts begin hidden */
 
 .stem, .leaf, .petal {
   opacity: 0;
@@ -195,8 +318,6 @@ h1 {
 .petal-center { transform: scaleY(.05); }
 .petal-left { transform: rotate(-13deg) scaleY(.05); }
 .petal-right { transform: rotate(13deg) scaleY(.05); }
-
-/* Bloom stages */
 
 .flower-scene.stage-stem .stem {
   opacity: 1;
@@ -243,6 +364,28 @@ h1 {
 @keyframes sway {
   0%,100% { transform: rotate(-1deg); }
   50% { transform: rotate(1.5deg); }
+}
+
+/* POT */
+
+.pot {
+  position: absolute;
+  z-index: 3;
+  bottom: 0;
+  width: 106px;
+  height: 78px;
+  background: linear-gradient(90deg, #382a2b, #75504b 48%, #392a2c);
+  clip-path: polygon(5% 0, 95% 0, 82% 100%, 18% 100%);
+}
+
+.pot-rim {
+  position: absolute;
+  z-index: 4;
+  bottom: 70px;
+  width: 112px;
+  height: 12px;
+  background: linear-gradient(90deg, #493335, #956b64, #493335);
+  border-radius: 4px;
 }
 
 /* CHARACTER */
@@ -338,34 +481,34 @@ h1 {
 /* FINAL SCREEN */
 
 #finalScreen {
-  max-width: 400px;
+  max-width: 420px;
 }
 
 .final-message {
-  font-size: clamp(22px, 5vw, 29px);
+  font-size: clamp(19px, 4.5vw, 24px);
   font-weight: 300;
-  line-height: 1.8;
+  line-height: 2;
   color: #e5dadd;
+}
+
+.final-message p {
+  margin: 0 0 19px;
+}
+
+.final-message .closing {
+  color: #c28b9f;
+  font-size: 17px;
+  margin-top: 28px;
 }
 
 .final-smile {
   color: #c28b9f;
 }
 
-.footer {
-  position: fixed;
-  bottom: 15px;
-  left: 0;
-  width: 100%;
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: #4f4a50;
-  text-align: center;
-}
-
 @media (max-height: 700px) {
   .flower-scene { height: 290px; }
   .watering-section { margin-top: 8px; }
+  .firefly-stage { height: 230px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -406,7 +549,37 @@ h1 {
     <div id="request" class="message"></div>
   </section>
 
-  <!-- GARDEN AND CHARACTER -->
+  <!-- FIREFLY GAME -->
+  <section id="fireflyGame" class="hidden">
+
+    <div class="eyebrow">A LITTLE DETOUR</div>
+
+    <h2 class="game-title">Catch a little happiness.</h2>
+
+    <p class="game-description">
+      Before we grow something, let's collect a little happiness.
+      Catch all five little lights.
+    </p>
+
+    <div class="firefly-count" id="fireflyCount">
+      0 / 5 COLLECTED
+    </div>
+
+    <div class="firefly-stage" id="fireflyStage">
+      <button class="firefly spot1" aria-label="Catch the firefly"></button>
+    </div>
+
+    <div class="firefly-feedback" id="fireflyFeedback">
+      There's one. Go get it.
+    </div>
+
+    <button id="fireflyContinue" class="primary-btn hidden">
+      Let's grow something
+    </button>
+
+  </section>
+
+  <!-- GARDEN -->
   <section id="garden" class="hidden">
 
     <div id="bloomMessage">
@@ -460,11 +633,9 @@ h1 {
           </linearGradient>
         </defs>
 
-        <!-- Stem -->
         <path class="stem"
           d="M170 310 C166 255 175 210 170 160 C168 140 167 122 170 104"/>
 
-        <!-- Leaves -->
         <path class="leaf leaf-left"
           d="M168 281 C130 262 108 222 115 177
           C151 194 176 235 168 281Z"/>
@@ -473,7 +644,6 @@ h1 {
           d="M169 249 C191 211 222 203 243 207
           C229 249 200 267 169 249Z"/>
 
-        <!-- Back petals -->
         <path class="petal petal-back-left"
           d="M170 147 C132 130 124 82 142 47
           C156 27 171 38 176 65
@@ -486,7 +656,6 @@ h1 {
           C159 97 162 128 170 147Z"
           fill="url(#petalShadow)"/>
 
-        <!-- Side petals -->
         <path class="petal petal-left"
           d="M170 151 C128 143 108 108 124 75
           C135 48 155 51 170 83
@@ -499,14 +668,12 @@ h1 {
           C156 112 160 137 170 151Z"
           fill="url(#petalLight)"/>
 
-        <!-- Centre petal -->
         <path class="petal petal-center"
           d="M170 153 C148 128 150 78 163 45
           C170 26 177 26 184 46
           C196 80 191 127 170 153Z"
           fill="url(#centerPetal)"/>
 
-        <!-- Veins -->
         <g fill="none" stroke="#f2c2cc" opacity=".24"
            stroke-width="1.1">
           <path d="M170 143 Q148 101 163 54"/>
@@ -517,6 +684,14 @@ h1 {
 
       </svg>
 
+      <div class="pot-rim"></div>
+      <div class="pot"></div>
+
+    </div>
+
+    <div id="bloomReflection">
+      See? Even something that looked like it wasn't growing
+      was just taking its time.
     </div>
 
     <!-- WATERING CHARACTER -->
@@ -599,11 +774,31 @@ h1 {
     </div>
   </section>
 
-  <!-- FINAL SEPARATE SCREEN -->
+  <!-- FINAL SCREEN -->
   <section id="finalScreen" class="hidden">
     <div class="final-message fade-in">
-      You can always comeback whenever you need it
-      <span class="final-smile">:)</span>
+
+      <p>You don't always have to be okay.</p>
+
+      <p>
+        You don't have to explain everything,
+        find the right words, or pretend you're doing better.
+      </p>
+
+      <p>
+        Some days, just getting through the day is enough.
+      </p>
+
+      <p>
+        And whenever things feel a little too heavy,
+        you know where to find me.
+      </p>
+
+      <p class="closing">
+        No pressure. No explanations needed.
+        Just me, here. :)
+      </p>
+
     </div>
   </section>
 
@@ -612,6 +807,7 @@ h1 {
 <script>
 const intro = document.getElementById("intro");
 const messageArea = document.getElementById("messageArea");
+const fireflyGame = document.getElementById("fireflyGame");
 const garden = document.getElementById("garden");
 const finalScreen = document.getElementById("finalScreen");
 
@@ -621,8 +817,14 @@ const continueBtn = document.getElementById("continueBtn");
 const greeting = document.getElementById("greeting");
 const request = document.getElementById("request");
 
+const fireflyStage = document.getElementById("fireflyStage");
+const fireflyCount = document.getElementById("fireflyCount");
+const fireflyFeedback = document.getElementById("fireflyFeedback");
+const fireflyContinue = document.getElementById("fireflyContinue");
+
 const flowerScene = document.getElementById("flowerScene");
 const bloomMessage = document.getElementById("bloomMessage");
+const bloomReflection = document.getElementById("bloomReflection");
 
 const wateringSection = document.getElementById("wateringSection");
 const waterBtn = document.getElementById("waterBtn");
@@ -630,6 +832,7 @@ const wateringHint = document.getElementById("wateringHint");
 const progressBar = document.getElementById("progressBar");
 
 let started = false;
+let collected = 0;
 let watering = false;
 let completed = false;
 let progress = 0;
@@ -668,14 +871,80 @@ async function startExperience() {
 
   messageArea.classList.add("hidden");
 
-  garden.classList.remove("hidden");
-  garden.classList.add("fade-in");
+  fireflyGame.classList.remove("hidden");
+  fireflyGame.classList.add("fade-in");
+
+  showFirefly();
 }
 
 continueBtn.addEventListener("click", startExperience);
 
 nameInput.addEventListener("keydown", e => {
   if (e.key === "Enter") startExperience();
+});
+
+// FIREFLY GAME
+
+const fireflySpots = [
+  "spot1",
+  "spot2",
+  "spot3",
+  "spot4",
+  "spot5"
+];
+
+function showFirefly() {
+  if (collected >= 5) {
+    finishFireflyGame();
+    return;
+  }
+
+  const firefly = document.createElement("button");
+  firefly.className = `firefly ${fireflySpots[collected]}`;
+  firefly.setAttribute("aria-label", "Catch the firefly");
+
+  firefly.addEventListener("click", () => {
+    if (firefly.disabled) return;
+
+    firefly.disabled = true;
+    firefly.classList.add("firefly-caught");
+
+    collected++;
+
+    fireflyCount.textContent = `${collected} / 5 COLLECTED`;
+
+    const messages = [
+      "One little light. Nice!",
+      "Two already. Keep going.",
+      "Halfway there!",
+      "Just one more after this.",
+      "You caught them all!"
+    ];
+
+    fireflyFeedback.textContent = messages[collected - 1];
+
+    setTimeout(() => {
+      firefly.remove();
+      showFirefly();
+    }, 450);
+  });
+
+  fireflyStage.appendChild(firefly);
+}
+
+function finishFireflyGame() {
+  fireflyFeedback.textContent =
+    "Look at you, collecting little moments of happiness.";
+
+  fireflyContinue.classList.remove("hidden");
+  fireflyContinue.classList.add("fade-in");
+}
+
+fireflyContinue.addEventListener("click", () => {
+  fireflyGame.classList.add("hidden");
+
+  garden.classList.remove("hidden");
+  garden.classList.add("fade-in");
 });
 
 // WATERING
@@ -701,12 +970,11 @@ function updateWatering(timestamp) {
   const delta = Math.min(timestamp - lastFrame, 40);
   lastFrame = timestamp;
 
-  // Approximately 6 seconds of continuous watering.
+  // Approximately 4 seconds of continuous watering.
   progress = Math.min(100, progress + delta / 40);
 
   progressBar.style.width = progress + "%";
 
-  // Gradual growth stages.
   if (progress >= 12) {
     flowerScene.classList.add("stage-stem");
   }
@@ -767,17 +1035,22 @@ function finishWatering() {
 
   wateringHint.textContent = "Look what you helped grow.";
 
-  // Message appears above the flower after the bloom.
+  // First message appears after the flower blooms.
   setTimeout(() => {
     bloomMessage.classList.add("visible");
   }, 500);
 
-  // Transition to a completely separate screen.
+  // Second message follows.
+  setTimeout(() => {
+    bloomReflection.classList.add("visible");
+  }, 2800);
+
+  // Give her time to read before the final screen.
   setTimeout(() => {
     garden.classList.add("hidden");
     finalScreen.classList.remove("hidden");
     finalScreen.classList.add("fade-in");
-  }, 6500);
+  }, 9500);
 }
 
 waterBtn.addEventListener("pointerdown", startWatering);
