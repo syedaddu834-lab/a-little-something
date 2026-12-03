@@ -1,414 +1,895 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090a0d">
 <title>A Little Something For You</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap');
+:root {
+  --bg: #090a0d;
+  --text: #e8e4e1;
+  --muted: #92908f;
+  --pink: #b85c78;
+}
 
-* { box-sizing:border-box; margin:0; padding:0; }
+* {
+  box-sizing: border-box;
+}
+
 body {
-  background:#000;
-  color:#fff;
-  font-family:'DM Sans',sans-serif;
-  overflow:hidden;
-  min-height:100vh;
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 75%, #24202a 0%, #101116 42%, #090a0d 78%);
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
+  overflow-x: hidden;
 }
-.scene {
-  position:fixed; inset:0;
-  display:flex; flex-direction:column;
-  align-items:center; justify-content:center;
-  padding:28px;
-  text-align:center;
-  background:#000;
-  opacity:0; visibility:hidden;
-  transition:opacity 1s ease;
-}
-.scene.active { opacity:1; visibility:visible; }
-h1,h2,p,button,input { font-family:inherit; color:#fff; }
-h1 { font-size:clamp(25px,6vw,38px); font-weight:500; }
-p { font-size:16px; line-height:1.8; color:#fff; }
-button {
-  background:transparent; border:1px solid #777;
-  border-radius:30px; padding:13px 28px;
-  font-size:14px; cursor:pointer;
-  transition:.3s;
-}
-button:hover { background:#fff; color:#000; }
-input {
-  background:transparent; border:0;
-  border-bottom:1px solid #888;
-  padding:14px 10px; width:min(280px,80vw);
-  outline:none; text-align:center; font-size:18px;
-}
-input::placeholder { color:#777; }
-.stack { display:flex; flex-direction:column; align-items:center; gap:24px; }
-.hidden { display:none!important; }
 
-/* Little garden friend */
-.creature {
-  width:100px; height:83px; position:relative;
-  border-radius:48% 48% 42% 42%;
-  background:#e9d7c2;
-  box-shadow:inset -9px -8px 0 #c9ad94, 0 0 30px #ffffff12;
-  animation:bob 2.2s infinite ease-in-out;
+button, input {
+  font: inherit;
 }
-.creature:before,.creature:after {
-  content:""; position:absolute; top:-12px;
-  width:30px; height:34px; background:#e9d7c2;
-  border-radius:80% 20% 50% 30%; z-index:-1;
-}
-.creature:before { left:8px; transform:rotate(-25deg); }
-.creature:after { right:8px; transform:rotate(25deg) scaleX(-1); }
-.eye {
-  position:absolute; width:7px; height:10px;
-  background:#28211d; border-radius:50%; top:34px;
-}
-.eye.left { left:30px; } .eye.right { right:30px; }
-.cheek {
-  position:absolute; top:49px; width:13px; height:7px;
-  border-radius:50%; background:#d88e8e;
-}
-.cheek.left { left:18px; } .cheek.right { right:18px; }
-.mouth {
-  position:absolute; top:47px; left:46px;
-  width:9px; height:6px;
-  border-bottom:2px solid #28211d; border-radius:50%;
-}
-@keyframes bob { 50% { transform:translateY(-8px); } }
 
-/* Watering */
-.water-wrap { display:flex; flex-direction:column; align-items:center; gap:22px; }
-.water-button {
-  width:100px; height:100px; border:1px solid #777;
-  border-radius:50%; display:grid; place-items:center;
-  font-size:42px; user-select:none; touch-action:none;
-  cursor:pointer; transition:transform .2s;
+main {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+  text-align: center;
+  position: relative;
 }
-.water-button:active { transform:scale(.94); }
-.progress { width:210px; height:3px; background:#333; overflow:hidden; }
-.progress-fill { height:100%; width:0%; background:#fff; }
-.hint { color:#999; font-size:12px; letter-spacing:1px; }
 
-/* Final flower */
-#flowerScene { padding:0; }
-#flowerCanvas { position:absolute; inset:0; width:100%; height:100%; }
-.flower-copy {
-  position:absolute; top:9%; z-index:2;
-  width:90%; pointer-events:none;
-  display:flex; flex-direction:column; gap:12px;
+#intro, #messageArea, #flowerArea {
+  width: 100%;
+  max-width: 500px;
 }
-.flower-copy h1 { font-size:clamp(26px,6vw,40px); }
-.flower-copy p { font-size:15px; color:#fff; }
-.smile {
-  position:absolute; z-index:3; top:47%; left:50%;
-  transform:translate(-50%,-50%) scale(.2);
-  font-size:25px; opacity:0;
-  transition:all 1.2s ease;
-  text-shadow:0 0 12px #fff;
-  pointer-events:none;
+
+.hidden {
+  display: none !important;
 }
-.smile.show { opacity:1; transform:translate(-50%,-50%) scale(1); }
-.closing {
-  position:absolute; z-index:2; bottom:9%;
-  width:90%; opacity:0; transition:opacity 2s ease;
-  font-size:17px; letter-spacing:.3px;
+
+.fade-in {
+  animation: fadeIn 1.1s ease both;
 }
-.closing.show { opacity:1; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.eyebrow {
+  color: #a49a9b;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+
+h1 {
+  font-weight: 300;
+  font-size: clamp(27px, 6vw, 37px);
+  letter-spacing: 0.5px;
+  margin: 0 0 15px;
+}
+
+.subtitle {
+  color: #aaa4a2;
+  font-size: 14px;
+  line-height: 1.8;
+  font-weight: 300;
+}
+
+.name-input {
+  display: block;
+  width: min(270px, 90%);
+  margin: 35px auto 16px;
+  padding: 13px 5px;
+  text-align: center;
+  color: white;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #55505a;
+  outline: none;
+  font-size: 16px;
+  border-radius: 0;
+}
+
+.name-input:focus {
+  border-color: #bd879b;
+}
+
+.name-input::placeholder {
+  color: #777178;
+}
+
+.primary-btn {
+  padding: 12px 30px;
+  color: #ded5d8;
+  background: #29232b;
+  border: 1px solid #51404b;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: background .25s, transform .25s;
+  font-size: 13px;
+  letter-spacing: .5px;
+}
+
+.primary-btn:hover {
+  background: #40303b;
+  transform: translateY(-2px);
+}
+
+#messageArea {
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+}
+
+.message {
+  color: #e8e2e0;
+  font-size: clamp(17px, 4vw, 21px);
+  font-weight: 300;
+  line-height: 1.8;
+  letter-spacing: .2px;
+  opacity: 0;
+}
+
+#flowerArea {
+  margin-top: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* FLOWER */
+
+.flower-scene {
+  position: relative;
+  width: min(340px, 90vw);
+  height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  overflow: visible;
+}
+
+.flower-glow {
+  position: absolute;
+  width: 210px;
+  height: 240px;
+  bottom: 100px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    rgba(181, 84, 119, .19),
+    rgba(112, 59, 91, .08) 48%,
+    transparent 72%
+  );
+  filter: blur(22px);
+  opacity: .55;
+  transition: opacity 3s, transform 3s;
+}
+
+.flower-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  position: relative;
+  z-index: 2;
+}
+
+.stem {
+  fill: none;
+  stroke: url(#stemGradient);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.leaf {
+  transform-origin: center;
+  transition: transform 3s ease;
+}
+
+.leaf-left {
+  transform: rotate(-18deg);
+}
+
+.leaf-right {
+  transform: rotate(15deg);
+}
+
+.petal {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform 4s cubic-bezier(.2,.7,.2,1);
+}
+
+.petal-back-left {
+  transform: rotate(-28deg) scaleY(.55);
+}
+
+.petal-back-right {
+  transform: rotate(28deg) scaleY(.55);
+}
+
+.petal-center {
+  transform: scaleY(.65);
+}
+
+.petal-left {
+  transform: rotate(-13deg) scaleY(.55);
+}
+
+.petal-right {
+  transform: rotate(13deg) scaleY(.55);
+}
+
+.flower-scene.bloom .petal-back-left {
+  transform: rotate(-34deg) scaleY(1);
+}
+
+.flower-scene.bloom .petal-back-right {
+  transform: rotate(34deg) scaleY(1);
+}
+
+.flower-scene.bloom .petal-center {
+  transform: scaleY(1);
+}
+
+.flower-scene.bloom .petal-left {
+  transform: rotate(-28deg) scaleY(.95);
+}
+
+.flower-scene.bloom .petal-right {
+  transform: rotate(28deg) scaleY(.95);
+}
+
+.flower-scene.bloom .flower-glow {
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+.flower-scene.bloom .leaf-left {
+  transform: rotate(-28deg);
+}
+
+.flower-scene.bloom .leaf-right {
+  transform: rotate(23deg);
+}
+
+.flower-scene.bloom .flower-svg {
+  animation: flowerSway 6s ease-in-out infinite;
+}
+
+@keyframes flowerSway {
+  0%, 100% { transform: rotate(-1deg); }
+  50% { transform: rotate(1.5deg); }
+}
+
+.pot {
+  position: absolute;
+  z-index: 3;
+  bottom: 0;
+  width: 106px;
+  height: 78px;
+  background: linear-gradient(90deg, #382a2b, #75504b 48%, #392a2c);
+  clip-path: polygon(5% 0, 95% 0, 82% 100%, 18% 100%);
+  border-top: 5px solid #86605a;
+  filter: drop-shadow(0 8px 12px rgba(0,0,0,.4));
+}
+
+.pot-rim {
+  position: absolute;
+  z-index: 4;
+  bottom: 70px;
+  width: 112px;
+  height: 12px;
+  background: linear-gradient(90deg, #493335, #956b64, #493335);
+  border-radius: 4px;
+}
+
+/* WATERING CHARACTER */
+
+.watering-section {
+  margin-top: 35px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.watering-character {
+  width: 125px;
+  height: 112px;
+  overflow: visible;
+}
+
+.character-body {
+  animation: characterBreath 2s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+@keyframes characterBreath {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+.watering-can {
+  transform-origin: 75px 48px;
+}
+
+.water-stream {
+  opacity: 0;
+}
+
+.water-drop {
+  opacity: 0;
+}
+
+#waterBtn {
+  padding: 13px 26px;
+  background: #27232a;
+  border: 1px solid #66505c;
+  border-radius: 30px;
+  color: #ded4d8;
+  cursor: pointer;
+  font-size: 13px;
+  letter-spacing: .3px;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+#waterBtn:active {
+  background: #47313e;
+}
+
+#waterBtn:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+#wateringHint {
+  font-size: 12px;
+  color: #898184;
+  letter-spacing: .5px;
+}
+
+#progressTrack {
+  width: 150px;
+  height: 2px;
+  background: #302b32;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+#progressBar {
+  width: 0%;
+  height: 100%;
+  background: #c17b99;
+  transition: width .08s linear;
+}
+
+.watering-section.active .watering-can {
+  animation: pour 1s ease-in-out infinite;
+}
+
+@keyframes pour {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(13deg); }
+}
+
+.watering-section.active .water-stream,
+.watering-section.active .water-drop {
+  opacity: 1;
+}
+
+.water-stream {
+  stroke-dasharray: 3 5;
+  animation: waterFlow .3s linear infinite;
+}
+
+@keyframes waterFlow {
+  to { stroke-dashoffset: -8; }
+}
+
+#ending {
+  margin-top: 35px;
+  max-width: 330px;
+  line-height: 2;
+  color: #c8bfc1;
+  font-size: 16px;
+  font-weight: 300;
+}
+
+.footer {
+  position: absolute;
+  bottom: 15px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #4f4a50;
+}
+
+@media (max-height: 700px) {
+  .flower-scene {
+    height: 320px;
+  }
+  .watering-section {
+    margin-top: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
 </style>
 </head>
 
 <body>
 
-<section class="scene active" id="welcome">
-  <div class="stack">
-    <div class="creature">
-      <span class="eye left"></span><span class="eye right"></span>
-      <span class="cheek left"></span><span class="cheek right"></span>
-      <span class="mouth"></span>
-    </div>
-    <p>Hey there. I have a little something for you.</p>
+<main>
+
+  <section id="intro" class="fade-in">
+    <div class="eyebrow">A LITTLE SOMETHING FOR YOU</div>
     <h1>What's your name?</h1>
-    <input id="nameInput" maxlength="24" placeholder="Your name..." autocomplete="off">
-    <button id="nameButton">Continue</button>
-  </div>
-</section>
+    <p class="subtitle">I have something I'd like to show you.</p>
 
-<section class="scene" id="watering">
-  <div class="stack">
-    <div class="creature">
-      <span class="eye left"></span><span class="eye right"></span>
-      <span class="cheek left"></span><span class="cheek right"></span>
-      <span class="mouth"></span>
+    <input
+      id="nameInput"
+      class="name-input"
+      type="text"
+      placeholder="Your name..."
+      maxlength="25"
+      autocomplete="off"
+    >
+
+    <button id="continueBtn" class="primary-btn">
+      Continue
+    </button>
+  </section>
+
+  <section id="messageArea" class="hidden">
+    <div id="greeting" class="message"></div>
+    <div id="request" class="message"></div>
+    <div id="messageOne" class="message"></div>
+    <div id="messageTwo" class="message"></div>
+  </section>
+
+  <section id="flowerArea" class="hidden">
+
+    <div class="flower-scene" id="flowerScene">
+
+      <div class="flower-glow"></div>
+
+      <svg class="flower-svg" viewBox="0 0 340 400"
+           xmlns="http://www.w3.org/2000/svg">
+
+        <defs>
+          <linearGradient id="stemGradient" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#34463a"/>
+            <stop offset=".5" stop-color="#71806a"/>
+            <stop offset="1" stop-color="#26392e"/>
+          </linearGradient>
+
+          <linearGradient id="leafGradient" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#65775e"/>
+            <stop offset=".45" stop-color="#384e40"/>
+            <stop offset="1" stop-color="#192b25"/>
+          </linearGradient>
+
+          <linearGradient id="petalMain" x1="0" y1="0" x2=".9" y2="1">
+            <stop offset="0" stop-color="#edb3c0"/>
+            <stop offset=".25" stop-color="#c87991"/>
+            <stop offset=".65" stop-color="#954d6b"/>
+            <stop offset="1" stop-color="#542c46"/>
+          </linearGradient>
+
+          <linearGradient id="petalLight" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f2c4ce"/>
+            <stop offset=".4" stop-color="#d88ca4"/>
+            <stop offset="1" stop-color="#77405e"/>
+          </linearGradient>
+
+          <linearGradient id="petalShadow" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#69354f"/>
+            <stop offset=".5" stop-color="#bd728c"/>
+            <stop offset="1" stop-color="#542c45"/>
+          </linearGradient>
+
+          <linearGradient id="centerPetal" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#eab5c0"/>
+            <stop offset=".55" stop-color="#bd728b"/>
+            <stop offset="1" stop-color="#7a3d59"/>
+          </linearGradient>
+
+          <filter id="softGlow">
+            <feGaussianBlur stdDeviation="9"/>
+          </filter>
+        </defs>
+
+        <!-- Stem -->
+        <path class="stem"
+          d="M170 310 C166 255 175 210 170 160 C168 140 167 122 170 104"/>
+
+        <!-- Leaves -->
+        <g class="leaf leaf-left">
+          <path d="M168 281
+            C130 262 108 222 115 177
+            C151 194 176 235 168 281Z"
+            fill="url(#leafGradient)"/>
+          <path d="M167 277 Q143 231 120 187"
+            fill="none" stroke="#819178" stroke-width="1.2" opacity=".6"/>
+        </g>
+
+        <g class="leaf leaf-right">
+          <path d="M169 249
+            C191 211 222 203 243 207
+            C229 249 200 267 169 249Z"
+            fill="url(#leafGradient)"/>
+          <path d="M172 247 Q206 227 236 210"
+            fill="none" stroke="#819178" stroke-width="1.2" opacity=".5"/>
+        </g>
+
+        <!-- Back petals -->
+        <g>
+          <path class="petal petal-back-left"
+            d="M170 147
+            C132 130 124 82 142 47
+            C156 27 171 38 176 65
+            C184 96 180 125 170 147Z"
+            fill="url(#petalShadow)"/>
+
+          <path class="petal petal-back-right"
+            d="M170 147
+            C206 129 219 85 197 48
+            C183 26 169 42 165 67
+            C159 97 162 128 170 147Z"
+            fill="url(#petalShadow)"/>
+        </g>
+
+        <!-- Main side petals -->
+        <path class="petal petal-left"
+          d="M170 151
+          C128 143 108 108 124 75
+          C135 48 155 51 170 83
+          C184 113 180 137 170 151Z"
+          fill="url(#petalMain)"/>
+
+        <path class="petal petal-right"
+          d="M170 151
+          C210 143 231 109 216 75
+          C204 48 184 52 169 83
+          C156 112 160 137 170 151Z"
+          fill="url(#petalLight)"/>
+
+        <!-- Center petal -->
+        <path class="petal petal-center"
+          d="M170 153
+          C148 128 150 78 163 45
+          C170 26 177 26 184 46
+          C196 80 191 127 170 153Z"
+          fill="url(#centerPetal)"/>
+
+        <!-- Petal veins -->
+        <g fill="none" stroke="#f2c2cc" opacity=".24"
+           stroke-width="1.1">
+          <path d="M170 143 Q148 101 163 54"/>
+          <path d="M170 144 Q190 99 177 54"/>
+          <path d="M168 144 Q136 105 132 79"/>
+          <path d="M173 143 Q208 106 208 78"/>
+        </g>
+
+        <!-- Soft petal highlights -->
+        <g fill="none" stroke="#ffe0e5" opacity=".16"
+           stroke-width="2">
+          <path d="M164 110 Q153 78 160 61"/>
+          <path d="M179 108 Q189 80 180 58"/>
+        </g>
+
+      </svg>
+
+      <div class="pot-rim"></div>
+      <div class="pot"></div>
+
     </div>
-    <h1 id="greeting">Hi!</h1>
-    <p>I've been trying to grow something.<br>Can you help me water it?</p>
-    <div class="water-wrap">
-      <div class="water-button" id="waterButton">💧</div>
-      <div class="progress"><div class="progress-fill" id="fill"></div></div>
-      <div class="hint" id="waterHint">PRESS AND HOLD TO WATER</div>
+
+    <div class="watering-section" id="wateringSection">
+
+      <svg class="watering-character" viewBox="0 0 130 115"
+           xmlns="http://www.w3.org/2000/svg">
+
+        <defs>
+          <linearGradient id="characterColor" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#e5c7b4"/>
+            <stop offset="1" stop-color="#aa827c"/>
+          </linearGradient>
+        </defs>
+
+        <g class="character-body">
+
+          <!-- Tiny feet -->
+          <ellipse cx="43" cy="99" rx="10" ry="4" fill="#74615e"/>
+          <ellipse cx="70" cy="99" rx="10" ry="4" fill="#74615e"/>
+
+          <!-- Body -->
+          <path d="M33 55
+            Q31 46 40 43
+            Q58 35 76 46
+            Q84 52 80 84
+            Q78 99 61 99
+            L46 99
+            Q29 93 33 55Z"
+            fill="url(#characterColor)"/>
+
+          <!-- Head -->
+          <circle cx="57" cy="39" r="24" fill="#d8b6a6"/>
+
+          <!-- Hair -->
+          <path d="M34 38
+            Q29 13 51 12
+            Q78 8 82 35
+            Q72 23 62 24
+            Q47 30 34 38Z"
+            fill="#39313a"/>
+
+          <!-- Eyes -->
+          <ellipse cx="49" cy="41" rx="2" ry="2.5" fill="#33272b"/>
+          <ellipse cx="65" cy="41" rx="2" ry="2.5" fill="#33272b"/>
+
+          <!-- Small smile -->
+          <path d="M53 50 Q57 53 61 50"
+            fill="none" stroke="#80545a" stroke-width="1.5"
+            stroke-linecap="round"/>
+
+          <!-- Arm -->
+          <path d="M74 61 Q87 59 90 49"
+            fill="none" stroke="#d8b6a6" stroke-width="7"
+            stroke-linecap="round"/>
+
+          <!-- Watering can -->
+          <g class="watering-can">
+            <path d="M83 45 L99 45 L96 64 L81 62Z"
+              fill="#788a86" stroke="#a9b9ad" stroke-width="1.5"/>
+            <path d="M84 45 Q84 34 93 35 Q103 34 101 45"
+              fill="none" stroke="#a9b9ad" stroke-width="3"/>
+            <path d="M99 49 L111 41 L114 45 L101 55"
+              fill="#788a86" stroke="#a9b9ad" stroke-width="1.2"/>
+            <circle cx="114" cy="43" r="2" fill="#c1d1cb"/>
+          </g>
+
+          <!-- Water -->
+          <path class="water-stream"
+            d="M114 46 Q121 62 116 76"
+            fill="none" stroke="#a9d6df" stroke-width="2.5"
+            stroke-linecap="round"/>
+
+          <g class="water-drop" fill="#b4dce5">
+            <circle cx="115" cy="58" r="2"/>
+            <circle cx="119" cy="68" r="1.8"/>
+            <circle cx="113" cy="78" r="1.5"/>
+          </g>
+
+        </g>
+      </svg>
+
+      <button id="waterBtn">
+        Hold to water the tulip
+      </button>
+
+      <div id="wateringHint">
+        Give it a little time.
+      </div>
+
+      <div id="progressTrack">
+        <div id="progressBar"></div>
+      </div>
+
     </div>
-  </div>
-</section>
 
-<section class="scene" id="message">
-  <div class="stack">
-    <p>You don't have to force yourself too much.</p>
-    <p>Whatever it is, you know whom to reach out to.</p>
-    <h1>Adnan, obviously.</h1>
-  </div>
-</section>
+    <div id="ending" class="hidden">
+      <div class="fade-in">
+        Here's to you.<br>
+        It's a bad phase, not a bad life.
+      </div>
+    </div>
 
-<section class="scene" id="flowerScene">
-  <div class="flower-copy">
-    <h1>Here's to you.</h1>
-    <p>A little reminder, whenever you need it.</p>
-  </div>
-  <canvas id="flowerCanvas"></canvas>
-  <div class="smile" id="smile">☺</div>
-  <div class="closing" id="closing">It's a bad phase, not a bad life.</div>
-</section>
+  </section>
 
-<script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+  <div class="footer">A LITTLE REMINDER</div>
 
-const scenes = ['welcome','watering','message','flowerScene'];
-function showScene(id) {
-  scenes.forEach(s => document.getElementById(s).classList.toggle('active',s===id));
+</main>
+
+<script>
+const intro = document.getElementById("intro");
+const messageArea = document.getElementById("messageArea");
+const flowerArea = document.getElementById("flowerArea");
+
+const nameInput = document.getElementById("nameInput");
+const continueBtn = document.getElementById("continueBtn");
+
+const greeting = document.getElementById("greeting");
+const request = document.getElementById("request");
+const messageOne = document.getElementById("messageOne");
+const messageTwo = document.getElementById("messageTwo");
+
+const flowerScene = document.getElementById("flowerScene");
+const wateringSection = document.getElementById("wateringSection");
+const waterBtn = document.getElementById("waterBtn");
+const wateringHint = document.getElementById("wateringHint");
+const progressBar = document.getElementById("progressBar");
+const ending = document.getElementById("ending");
+
+let watering = false;
+let progress = 0;
+let lastFrame = 0;
+let completed = false;
+let animationFrame = null;
+
+const sleep = ms =>
+  new Promise(resolve => setTimeout(resolve, ms));
+
+function show(element) {
+  element.classList.remove("hidden");
+  element.classList.add("fade-in");
 }
 
-const nameInput = document.getElementById('nameInput');
-document.getElementById('nameButton').addEventListener('click',()=>{
+function reveal(element, text) {
+  element.textContent = text;
+  show(element);
+}
+
+async function startExperience() {
   const name = nameInput.value.trim();
-  if(!name) { nameInput.focus(); return; }
-  document.getElementById('greeting').textContent = `Hi ${name},`;
-  showScene('watering');
-});
-nameInput.addEventListener('keydown',e=>{
-  if(e.key==='Enter') document.getElementById('nameButton').click();
+
+  intro.classList.add("hidden");
+  show(messageArea);
+
+  if (name) {
+    reveal(greeting, `Hi ${name},`);
+    await sleep(1200);
+  }
+
+  reveal(
+    request,
+    "I've been trying to grow something. Can you help me water it?"
+  );
+
+  await sleep(2400);
+
+  messageArea.innerHTML = "";
+  show(messageArea);
+
+  reveal(
+    messageOne,
+    "you don't have to force yourself too much"
+  );
+
+  await sleep(500);
+
+  reveal(
+    messageTwo,
+    "Whatever it is, you know whom to reach out to"
+  );
+
+  await sleep(500);
+
+  messageArea.classList.add("hidden");
+  show(flowerArea);
+
+  // Give the flower a moment before presenting the interaction.
+  await sleep(900);
+}
+
+continueBtn.addEventListener("click", startExperience);
+
+nameInput.addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    startExperience();
+  }
 });
 
-/* Hold-to-water interaction */
-const water = document.getElementById('waterButton');
-const fill = document.getElementById('fill');
-const hint = document.getElementById('waterHint');
-let watering = false, progress = 0, last = 0, completed = false;
+// WATERING INTERACTION
 
-function startWater(e) {
-  if(completed) return;
-  e.preventDefault();
+function startWatering(event) {
+  if (completed || watering) return;
+
+  event.preventDefault();
+
   watering = true;
-  last = performance.now();
-}
-function stopWater() { watering = false; }
+  lastFrame = performance.now();
 
-water.addEventListener('pointerdown',startWater);
-window.addEventListener('pointerup',stopWater);
-window.addEventListener('pointercancel',stopWater);
+  wateringSection.classList.add("active");
+  waterBtn.textContent = "Keep watering...";
+  wateringHint.textContent = "A little more...";
 
-function waterLoop(now) {
-  if(watering && !completed) {
-    progress += (now-last)/6500;
-    progress = Math.min(progress,1);
-    fill.style.width = (progress*100)+'%';
-    last = now;
-    if(progress>=1) {
-      completed = true;
-      watering = false;
-      hint.textContent = 'YOU DID IT.';
-      setTimeout(()=>{
-        showScene('message');
-        setTimeout(()=>{
-          showScene('flowerScene');
-          startBloom();
-        },6500);
-      },1100);
-    }
-  }
-  requestAnimationFrame(waterLoop);
-}
-requestAnimationFrame(waterLoop);
-
-/* Three-dimensional pink tulip */
-let renderer, scene, camera, flower, petals=[];
-let bloomStart = null;
-let animationStarted = false;
-
-function createPetal() {
-  const vertices=[], indices=[];
-  const rows=24, cols=16;
-  for(let i=0;i<=rows;i++) {
-    const u=i/rows;
-    const width=(0.045 + 0.30*Math.pow(Math.sin(Math.PI*u),0.8))*(0.65+0.35*u);
-    for(let j=0;j<=cols;j++) {
-      const v=(j/cols)*2-1;
-      const x=v*width;
-      const y=u*1.15;
-      const z=0.10*Math.sin(Math.PI*u)+0.075*v*v;
-      vertices.push(x,y,z);
-    }
-  }
-  for(let i=0;i<rows;i++) for(let j=0;j<cols;j++) {
-    const a=i*(cols+1)+j, b=a+cols+1;
-    indices.push(a,b,a+1,b,b+1,a+1);
-  }
-  const g=new THREE.BufferGeometry();
-  g.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
-  g.setIndex(indices); g.computeVertexNormals();
-  return g;
+  animationFrame = requestAnimationFrame(updateWatering);
 }
 
-function makeLeaf(angle, length, width) {
-  const geo=new THREE.BufferGeometry();
-  const v=[], idx=[];
-  const rows=20, cols=8;
-  for(let i=0;i<=rows;i++) {
-    const u=i/rows;
-    for(let j=0;j<=cols;j++) {
-      const side=j/cols*2-1;
-      const w=Math.sin(Math.PI*u)*width;
-      v.push(side*w, u*length, 0.12*Math.sin(Math.PI*u));
-    }
-  }
-  for(let i=0;i<rows;i++) for(let j=0;j<cols;j++) {
-    const a=i*(cols+1)+j,b=a+cols+1;
-    idx.push(a,b,a+1,b,b+1,a+1);
-  }
-  geo.setAttribute('position',new THREE.Float32BufferAttribute(v,3));
-  geo.setIndex(idx); geo.computeVertexNormals();
-  const mesh=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({
-    color:0x315b37,roughness:.62,side:THREE.DoubleSide
-  }));
-  mesh.position.y=-1.35;
-  mesh.rotation.z=angle;
-  return mesh;
-}
+function updateWatering(timestamp) {
+  if (!watering || completed) return;
 
-function initFlower() {
-  scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x000000);
-  camera = new THREE.PerspectiveCamera(35,innerWidth/innerHeight,.1,100);
-  camera.position.set(0,1.1,8.5);
-  camera.lookAt(0,0,0);
+  const delta = Math.min(timestamp - lastFrame, 40);
+  lastFrame = timestamp;
 
-  renderer = new THREE.WebGLRenderer({
-    canvas:document.getElementById('flowerCanvas'),
-    antialias:true, alpha:false
-  });
-  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-  renderer.setSize(innerWidth,innerHeight);
-  renderer.outputColorSpace=THREE.SRGBColorSpace;
-  renderer.toneMapping=THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure=1.15;
+  progress += delta / 65;
+  progress = Math.min(progress, 100);
 
-  scene.add(new THREE.AmbientLight(0xffffff,.65));
-  const key=new THREE.DirectionalLight(0xffd6e5,3.2);
-  key.position.set(-3,5,5); scene.add(key);
-  const rim=new THREE.PointLight(0xff72a8,55,12);
-  rim.position.set(3,2,2); scene.add(rim);
-  const fillLight=new THREE.PointLight(0xffffff,28,15);
-  fillLight.position.set(-3,1,-3); scene.add(fillLight);
+  progressBar.style.width = progress + "%";
 
-  flower=new THREE.Group();
-  scene.add(flower);
-
-  // Stem
-  const stem=new THREE.Mesh(
-    new THREE.CylinderGeometry(.045,.065,2.8,16),
-    new THREE.MeshStandardMaterial({color:0x28633c,roughness:.7})
-  );
-  stem.position.y=-1.15;
-  flower.add(stem);
-
-  // Leaves
-  flower.add(makeLeaf(-.75,1.35,.25));
-  flower.add(makeLeaf(.72,1.05,.22));
-
-  // Six individually modelled petals
-  const petalGeo=createPetal();
-  const petalMat=new THREE.MeshPhysicalMaterial({
-    color:0xe85c91, roughness:.34, metalness:0,
-    side:THREE.DoubleSide, clearcoat:.45, clearcoatRoughness:.3
-  });
-  const innerMat=new THREE.MeshPhysicalMaterial({
-    color:0xffa5c6, roughness:.29, side:THREE.DoubleSide,
-    clearcoat:.55
-  });
-
-  for(let i=0;i<6;i++) {
-    const group=new THREE.Group();
-    group.position.y=.05;
-    group.rotation.y=i*Math.PI/3;
-    const petal=new THREE.Mesh(petalGeo,i%2===0?petalMat:innerMat);
-    petal.rotation.x=0;
-    group.add(petal);
-    flower.add(group);
-    petals.push(group);
+  if (progress >= 100) {
+    finishWatering();
+    return;
   }
 
-  // Flower centre
-  const centre=new THREE.Mesh(
-    new THREE.SphereGeometry(.16,24,24),
-    new THREE.MeshStandardMaterial({color:0xf4c45c,roughness:.5})
-  );
-  centre.position.y=.35;
-  flower.add(centre);
-
-  flower.scale.setScalar(.92);
-  flower.position.y=-.05;
+  animationFrame = requestAnimationFrame(updateWatering);
 }
 
-function startBloom() {
-  if(animationStarted) return;
-  animationStarted=true;
-  initFlower();
-  bloomStart=performance.now();
-  animate();
-}
+function stopWatering() {
+  if (!watering || completed) return;
 
-function ease(t) { return t*t*(3-2*t); }
+  watering = false;
 
-let smileScheduled = false;
-
-function animate(now=performance.now()) {
-  requestAnimationFrame(animate);
-  if(!renderer) return;
-  const t=Math.min((now-bloomStart)/9000,1);
-  const bloom=ease(t);
-
-  // Slowly unfurl each petal, one after another
-  petals.forEach((p,i)=>{
-    const delay=i*.075;
-    const local=Math.max(0,Math.min(1,(bloom-delay)/(1-delay)));
-    p.rotation.x=.05+ease(local)*.92;
-    p.rotation.z=Math.sin(i*2.4)*.08*(1-ease(local));
-    p.scale.setScalar(.65+.35*ease(local));
-  });
-
-  flower.rotation.y=Math.sin(now*.00035)*.055;
-  flower.rotation.z=Math.sin(now*.00022)*.018;
-  camera.position.x=Math.sin(now*.0002)*.08;
-  camera.lookAt(0,0,0);
-  renderer.render(scene,camera);
-
-  // Give the fully opened flower a moment before its smile appears
-  if(t>=1 && !smileScheduled) {
-    smileScheduled = true;
-    setTimeout(()=>{
-      document.getElementById('smile').classList.add('show');
-      setTimeout(()=>document.getElementById('closing').classList.add('show'),1800);
-    },2200);
+  if (animationFrame) {
+    cancelAnimationFrame(animationFrame);
+    animationFrame = null;
   }
+
+  wateringSection.classList.remove("active");
+  waterBtn.textContent = "Hold to water the tulip";
+  wateringHint.textContent = "It's okay, take your time.";
 }
 
-window.addEventListener('resize',()=>{
-  if(!renderer) return;
-  camera.aspect=innerWidth/innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(innerWidth,innerHeight);
+function finishWatering() {
+  watering = false;
+  completed = true;
+
+  if (animationFrame) {
+    cancelAnimationFrame(animationFrame);
+    animationFrame = null;
+  }
+
+  progress = 100;
+  progressBar.style.width = "100%";
+
+  wateringSection.classList.remove("active");
+
+  waterBtn.textContent = "You've done enough.";
+  waterBtn.disabled = true;
+
+  wateringHint.textContent = "Look what you helped grow.";
+
+  // Gradually open the petals.
+  flowerScene.classList.add("bloom");
+
+  setTimeout(() => {
+    ending.classList.remove("hidden");
+    ending.classList.add("fade-in");
+  }, 2800);
+}
+
+waterBtn.addEventListener("pointerdown", startWatering);
+
+window.addEventListener("pointerup", stopWatering);
+window.addEventListener("pointercancel", stopWatering);
+window.addEventListener("blur", stopWatering);
+
+// Prevent accidental context menus on long press.
+waterBtn.addEventListener("contextmenu", event => {
+  event.preventDefault();
 });
 </script>
+
 </body>
 </html>
