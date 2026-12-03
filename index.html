@@ -702,7 +702,7 @@ function updateWatering(timestamp) {
   lastFrame = timestamp;
 
   // Approximately 6 seconds of continuous watering.
-  progress = Math.min(100, progress + delta / 60);
+  progress = Math.min(100, progress + delta / 40);
 
   progressBar.style.width = progress + "%";
 
