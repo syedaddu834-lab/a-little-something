@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -244,28 +245,6 @@ h1 {
   50% { transform: rotate(1.5deg); }
 }
 
-/* POT */
-
-.pot {
-  position: absolute;
-  z-index: 3;
-  bottom: 0;
-  width: 106px;
-  height: 78px;
-  background: linear-gradient(90deg, #382a2b, #75504b 48%, #392a2c);
-  clip-path: polygon(5% 0, 95% 0, 82% 100%, 18% 100%);
-}
-
-.pot-rim {
-  position: absolute;
-  z-index: 4;
-  bottom: 70px;
-  width: 112px;
-  height: 12px;
-  background: linear-gradient(90deg, #493335, #956b64, #493335);
-  border-radius: 4px;
-}
-
 /* CHARACTER */
 
 .watering-section {
@@ -427,7 +406,7 @@ h1 {
     <div id="request" class="message"></div>
   </section>
 
-  <!-- EMPTY POT AND CHARACTER -->
+  <!-- GARDEN AND CHARACTER -->
   <section id="garden" class="hidden">
 
     <div id="bloomMessage">
@@ -537,9 +516,6 @@ h1 {
         </g>
 
       </svg>
-
-      <div class="pot-rim"></div>
-      <div class="pot"></div>
 
     </div>
 
@@ -725,8 +701,8 @@ function updateWatering(timestamp) {
   const delta = Math.min(timestamp - lastFrame, 40);
   lastFrame = timestamp;
 
-  // Approximately 6.5 seconds of continuous watering.
-  progress = Math.min(100, progress + delta / 65);
+  // Approximately 6 seconds of continuous watering.
+  progress = Math.min(100, progress + delta / 60);
 
   progressBar.style.width = progress + "%";
 
